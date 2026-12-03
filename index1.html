@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Candau 1</title>
+
+<style>
+:root{
+    --bg:#081D45;
+    --cream:#F5E6C8;
+    --coral:#FF6F5C;
+}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    min-height:100vh;
+    background:var(--bg);
+    color:var(--cream);
+    font-family:Arial, Helvetica, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:700px;
+    text-align:center;
+}
+
+.lock{
+    font-size:120px;
+    margin-bottom:30px;
+    transition:0.5s;
+}
+
+.open{
+    transform:rotate(-20deg);
+}
+
+h1{
+    margin-bottom:15px;
+    letter-spacing:3px;
+}
+
+.subtitle{
+    opacity:.8;
+    margin-bottom:35px;
+}
+
+.buttons{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+}
+
+.btn{
+    padding:20px;
+    font-size:24px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    background:var(--cream);
+    color:var(--bg);
+    font-weight:bold;
+}
+
+.btn:hover{
+    background:white;
+}
+
+.result{
+    display:none;
+    margin-top:40px;
+}
+
+.result img{
+    width:100%;
+    max-width:500px;
+    border-radius:12px;
+}
+
+.code{
+    margin-top:15px;
+    font-size:28px;
+    letter-spacing:5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div id="lock" class="lock">🔒</div>
+
+    <h1>CANDAU 1</h1>
+
+    <p class="subtitle">
+        Introdueix la resposta escollida
+    </p>
+
+    <div class="buttons">
+        <button class="btn" onclick="openLock('A')">A</button>
+        <button class="btn" onclick="openLock('B')">B</button>
+        <button class="btn" onclick="openLock('C')">C</button>
+        <button class="btn" onclick="openLock('D')">D</button>
+    </div>
+
+    <div class="result" id="result">
+        <h2>Pista desbloquejada</h2>
+
+        <img id="morseImage" src="" alt="Morse">
+
+        <div class="code" id="morseCode"></div>
+    </div>
+
+</div>
+
+<script>
+
+const morseContent = {
+
+    A:{
+        code:"·-··",
+        image:"L.png"
+    },
+
+    B:{
+        code:"---",
+        image:"O.png"
+    },
+
+    C:{
+        code:"-·",
+        image:"N.png"
+    },
+
+    D:{
+        code:"-··",
+        image:"D.png"
+    }
+
+};
+
+function openLock(letter){
+
+    const lock = document.getElementById('lock');
+    lock.textContent = "🔓";
+    lock.classList.add("open");
+
+    const content = morseContent[letter];
+
+    document.getElementById('morseImage').src = content.image;
+    document.getElementById('morseCode').innerText = content.code;
+
+    document.getElementById('result').style.display = "block";
+
+    window.scrollTo({
+        top:document.body.scrollHeight,
+        behavior:"smooth"
+    });
+}
+</script>
+
+</body>
+</html>
